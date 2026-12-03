@@ -11,7 +11,7 @@ import re
 import numpy as np
 import pandas as pd
 
-from .data import normalizar_colunas
+from .data import normalizar_colunas, preencher_ultimo_dia
 from .indicators import calcular_indicadores
 from .premercado import montar_sessao
 from .sinal import calcular_decisao, tendencia_longa
@@ -110,10 +110,17 @@ def baixar_lote(tickers: list[str], periodo: str = "2y") -> dict[str, pd.DataFra
 
     raw = yf.download(tickers, period=periodo, interval="1d", group_by="ticker", auto_adjust=False,
                       progress=False, threads=True)
+    intra = None
     out = {}
     for t in tickers:
         try:
-            df = normalizar_colunas(raw[t] if isinstance(raw.columns, pd.MultiIndex) else raw)
+            bruto = raw[t] if isinstance(raw.columns, pd.MultiIndex) else raw
+            if len(bruto) and pd.isna(bruto["Close"].iloc[-1]):      # Yahoo: linha do dia em branco -> usa o intradiário
+                if intra is None:                                    # uma única consulta para todos os tickers
+                    intra = yf.download(tickers, period="2d", interval="5m", group_by="ticker", auto_adjust=False,
+                                        progress=False, threads=True)
+                bruto = preencher_ultimo_dia(bruto, intra[t] if isinstance(intra.columns, pd.MultiIndex) else intra)
+            df = normalizar_colunas(bruto)
         except KeyError:
             continue
         if not df.empty:

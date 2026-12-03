@@ -31,10 +31,56 @@ def normalizar_colunas(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+def _achatar(df: pd.DataFrame) -> pd.DataFrame:
+    """Colunas MultiIndex -> simples, sem descartar linhas."""
+    if df is None or df.empty:
+        return pd.DataFrame()
+    df = df.copy()
+    if isinstance(df.columns, pd.MultiIndex):
+        df.columns = [c[0] if isinstance(c, tuple) else c for c in df.columns]
+    return df.loc[:, ~pd.Index(df.columns).duplicated()]
+
+
+def _so_data(indice) -> pd.DatetimeIndex:
+    """Datas (sem hora nem fuso; a hora local da bolsa é mantida)."""
+    idx = pd.DatetimeIndex(indice)
+    return (idx.tz_localize(None) if idx.tz is not None else idx).normalize()
+
+
+def preencher_ultimo_dia(diario: pd.DataFrame, intradiario: pd.DataFrame | None) -> pd.DataFrame:
+    """O Yahoo às vezes publica a linha do último dia com Open/High/Low/Close em branco por horas; `normalizar_colunas`
+    a descartaria e o app mostraria o dia anterior como se fosse o atual. Se o último candle diário está em branco mas
+    o intradiário já tem aquele dia, preenche com ele (fechamento aproximado: último candle de 5 min)."""
+    try:
+        d, i = _achatar(diario), _achatar(intradiario)
+        if d.empty or i.empty or "Close" not in d.columns or not pd.isna(d["Close"].iloc[-1]):
+            return diario
+        dia = _so_data(d.index)[-1]
+        i = i.dropna(subset=["Close"])
+        i = i[_so_data(i.index) == dia]
+        if i.empty:
+            return diario
+        for col, v in (("Close", i["Close"].iloc[-1]), ("Open", i["Open"].iloc[0]),
+                       ("High", i["High"].max()), ("Low", i["Low"].min())):
+            if col in d.columns and pd.isna(d[col].iloc[-1]):
+                d.iloc[-1, d.columns.get_loc(col)] = float(v)
+        return d
+    except Exception:  # noqa: BLE001 - sem o intradiário, segue como antes (descarta a linha em branco)
+        return diario
+
+
 def _download(ticker: str, **kwargs) -> pd.DataFrame:
     df = yf.download(
         ticker, auto_adjust=False, progress=False, threads=False, **kwargs
     )
+    if kwargs.get("interval") == "1d" and not df.empty:
+        d = _achatar(df)
+        if "Close" in d.columns and pd.isna(d["Close"].iloc[-1]):
+            try:
+                intra = yf.download(ticker, period="2d", interval="5m", auto_adjust=False, progress=False, threads=False)
+            except Exception:  # noqa: BLE001
+                intra = None
+            df = preencher_ultimo_dia(df, intra)
     return normalizar_colunas(df)
 
 
