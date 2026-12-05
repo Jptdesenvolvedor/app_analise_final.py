@@ -6,6 +6,7 @@ para serem testáveis; `buscar_top` e `baixar_lote` são a camada fina com o `yf
 
 from __future__ import annotations
 
+import logging
 import re
 
 import numpy as np
@@ -15,6 +16,8 @@ from .data import normalizar_colunas, preencher_ultimo_dia
 from .indicators import calcular_indicadores
 from .premercado import montar_sessao
 from .sinal import calcular_decisao, tendencia_longa
+
+logger = logging.getLogger(__name__)
 
 INDICES = {"^GSPC": "S&P 500", "^IXIC": "Nasdaq", "^DJI": "Dow Jones"}
 
@@ -64,20 +67,59 @@ def selecionar_top(quotes: list[dict], n: int = 50) -> list[dict]:
     return [{k: v for k, v in c.items() if k != "volume"} for c in top]
 
 
-def buscar_top(n: int = 50) -> tuple[list[dict], bool]:
-    """(empresas, ao_vivo). Usa o screener do Yahoo; se falhar, devolve a lista fixa (ao_vivo=False)."""
+NOMES_FALLBACK = {
+    "NVDA": "NVIDIA", "AAPL": "Apple", "MSFT": "Microsoft", "GOOGL": "Alphabet", "AMZN": "Amazon", "META": "Meta Platforms",
+    "AVGO": "Broadcom", "TSLA": "Tesla", "BRK-B": "Berkshire Hathaway", "LLY": "Eli Lilly", "WMT": "Walmart",
+    "JPM": "JPMorgan Chase", "V": "Visa", "ORCL": "Oracle", "MA": "Mastercard", "XOM": "Exxon Mobil", "NFLX": "Netflix",
+    "COST": "Costco", "JNJ": "Johnson & Johnson", "HD": "Home Depot", "PLTR": "Palantir", "ABBV": "AbbVie",
+    "BAC": "Bank of America", "PG": "Procter & Gamble", "CVX": "Chevron", "UNH": "UnitedHealth", "KO": "Coca-Cola",
+    "GE": "GE Aerospace", "CSCO": "Cisco", "TMUS": "T-Mobile US", "WFC": "Wells Fargo", "AMD": "AMD",
+    "PM": "Philip Morris", "MS": "Morgan Stanley", "IBM": "IBM", "ABT": "Abbott", "CRM": "Salesforce", "LIN": "Linde",
+    "AXP": "American Express", "MCD": "McDonald's", "DIS": "Disney", "GS": "Goldman Sachs", "MRK": "Merck",
+    "T": "AT&T", "RTX": "RTX", "UBER": "Uber", "NOW": "ServiceNow", "PEP": "PepsiCo", "CAT": "Caterpillar",
+    "INTU": "Intuit", "VZ": "Verizon", "BKNG": "Booking Holdings", "TSM": "TSMC", "ASML": "ASML"}
+
+
+def _lista_fixa(n: int) -> list[dict]:
+    """Plano B: nomes conhecidos e valor de mercado em melhor esforço (fast_info); sem rede, cap fica None."""
+    cap: dict[str, float | None] = {}
     try:
         import yfinance as yf
-        from yfinance import EquityQuery
+        from concurrent.futures import ThreadPoolExecutor
 
-        q = EquityQuery("and", [EquityQuery("eq", ["region", "us"]), EquityQuery("is-in", ["exchange", "NMS", "NYQ"])])
-        quotes = yf.screen(q, sortField="intradaymarketcap", sortAsc=False, size=min(250, n * 2 + 30)).get("quotes", [])
-        top = selecionar_top(quotes, n)
-        if len(top) >= min(n, 20):
-            return top, True
-    except Exception:
-        pass
-    return [{"ticker": t, "nome": t, "cap": None, "bolsa": ""} for t in FALLBACK[:n]], False
+        def um(t: str):
+            try:
+                v = yf.Ticker(t).fast_info["market_cap"]
+                return t, float(v) if v else None
+            except Exception as e:
+                logger.warning("fast_info %s falhou: %r", t, e)
+                return t, None
+        with ThreadPoolExecutor(8) as ex:
+            cap = dict(ex.map(um, FALLBACK[:n]))
+    except Exception as e:
+        logger.warning("valor de mercado do plano B indisponivel: %r", e)
+    return [{"ticker": t, "nome": NOMES_FALLBACK.get(t, t), "cap": cap.get(t), "bolsa": ""} for t in FALLBACK[:n]]
+
+
+def buscar_top(n: int = 50, tentativas: int = 3) -> tuple[list[dict], bool]:
+    """(empresas, ao_vivo). Usa o screener do Yahoo (com novas tentativas); se falhar, devolve a lista fixa (ao_vivo=False)."""
+    import time
+    for i in range(tentativas):
+        try:
+            import yfinance as yf
+            from yfinance import EquityQuery
+
+            q = EquityQuery("and", [EquityQuery("eq", ["region", "us"]), EquityQuery("is-in", ["exchange", "NMS", "NYQ"])])
+            quotes = yf.screen(q, sortField="intradaymarketcap", sortAsc=False, size=min(250, n * 2 + 30)).get("quotes", [])
+            top = selecionar_top(quotes, n)
+            if len(top) >= min(n, 20):
+                return top, True
+            logger.warning("screener devolveu so %d empresas validas (tentativa %d)", len(top), i + 1)
+        except Exception as e:
+            logger.warning("screener do Yahoo falhou (tentativa %d/%d): %r", i + 1, tentativas, e)
+        if i < tentativas - 1:
+            time.sleep(1.5 * (i + 1))
+    return _lista_fixa(n), False
 
 
 # --------------------------------------------------------------------------- #
