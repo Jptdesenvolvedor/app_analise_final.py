@@ -6,8 +6,10 @@ para serem testáveis; `buscar_top` e `baixar_lote` são a camada fina com o `yf
 
 from __future__ import annotations
 
+import json
 import logging
 import re
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -80,8 +82,25 @@ NOMES_FALLBACK = {
     "INTU": "Intuit", "VZ": "Verizon", "BKNG": "Booking Holdings", "TSM": "TSMC", "ASML": "ASML"}
 
 
+ARQUIVO_TOP = Path(__file__).with_name("top_salvo.json")
+
+
+def carregar_top_salvo(n: int, arquivo: Path = ARQUIVO_TOP) -> list[dict] | None:
+    """Ranking gravado por `atualizar_top.py` (rodado onde o screener funciona); None se não existir/for curto."""
+    try:
+        emp = json.loads(arquivo.read_text(encoding="utf-8"))["empresas"]
+        emp = [e for e in emp if e.get("ticker") and e.get("nome")]
+        return [{"ticker": e["ticker"], "nome": e["nome"], "cap": e.get("cap"), "bolsa": e.get("bolsa", "")}
+                for e in emp[:n]] if len(emp) >= min(n, 20) else None
+    except Exception as e:
+        logger.warning("ranking salvo indisponivel: %r", e)
+        return None
+
+
 def _lista_fixa(n: int) -> list[dict]:
-    """Plano B: nomes conhecidos e valor de mercado em melhor esforço (fast_info); sem rede, cap fica None."""
+    """Plano B: ranking salvo (ou a lista escrita à mão) e valor de mercado em melhor esforço (fast_info)."""
+    base = carregar_top_salvo(n) or [{"ticker": t, "nome": NOMES_FALLBACK.get(t, t), "cap": None, "bolsa": ""}
+                                     for t in FALLBACK[:n]]
     cap: dict[str, float | None] = {}
     try:
         import yfinance as yf
@@ -95,10 +114,10 @@ def _lista_fixa(n: int) -> list[dict]:
                 logger.warning("fast_info %s falhou: %r", t, e)
                 return t, None
         with ThreadPoolExecutor(8) as ex:
-            cap = dict(ex.map(um, FALLBACK[:n]))
+            cap = dict(ex.map(um, [e["ticker"] for e in base]))
     except Exception as e:
         logger.warning("valor de mercado do plano B indisponivel: %r", e)
-    return [{"ticker": t, "nome": NOMES_FALLBACK.get(t, t), "cap": cap.get(t), "bolsa": ""} for t in FALLBACK[:n]]
+    return [{**e, "cap": cap.get(e["ticker"]) or e["cap"]} for e in base]
 
 
 def buscar_top(n: int = 50, tentativas: int = 3) -> tuple[list[dict], bool]:
