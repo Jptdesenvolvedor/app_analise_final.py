@@ -67,7 +67,7 @@ def _agendar_atualizacao(segundos: int) -> None:
 
 _purgar_modulos_antigos(st.session_state)
 try:
-    from analise import base_local, mercado, pregao, premercado
+    from analise import base_local, mercado, pregao, premercado, relatorios
     from analise import data as dados
     from analise.backtest import ESTRATEGIAS, executar_backtest, executar_treino_teste
     from analise.analistas import buscar_analistas
@@ -105,6 +105,8 @@ TOM_ICONE = {"alta": "🟢", "baixa": "🔴", "neutro": "⚪"}
 
 
 PAG_MERCADO, PAG_ATIVO = "🏠 Mercado", "🔎 Análise de ativo"
+PAG_TEMAS, PAG_CRASHES = "🧭 Radar de temas", "📉 Grandes crashes"
+PAG_RELATORIOS = {PAG_TEMAS: "temas", PAG_CRASHES: "crashes"}
 if "_ir_para" in st.session_state:        # clique numa empresa da tabela do mercado → abre a análise dela
     st.session_state["pagina"] = PAG_ATIVO
     st.session_state["modo_ativo"] = "Digitar ticker"
@@ -214,7 +216,7 @@ def preparar(ticker: str, periodo: str, intervalo_ui: str, intervalo_label: str)
 # --------------------------------------------------------------------------- #
 with st.sidebar:
     st.header("⚙️ Parâmetros")
-    pagina = st.radio("Página:", [PAG_MERCADO, PAG_ATIVO], key="pagina")
+    pagina = st.radio("Página:", [PAG_MERCADO, PAG_ATIVO, PAG_TEMAS, PAG_CRASHES], key="pagina")
     if pagina == PAG_ATIVO:
         modo = st.radio("Seleção do ativo:", ["Escolher da lista", "Digitar ticker"], key="modo_ativo")
         if modo == "Escolher da lista":
@@ -270,6 +272,16 @@ with st.sidebar:
         "⚠️ Ferramenta educacional. Dados gratuitos do Yahoo Finance, com possíveis "
         "atrasos e ajustes retroativos. Não é recomendação de investimento."
     )
+
+# --- páginas de relatório (radar de temas e crashes): só leem arquivos gravados pelo robô, sem rede
+if pagina in PAG_RELATORIOS:
+    st.subheader(pagina)
+    _txt = relatorios.ler(PAG_RELATORIOS[pagina])
+    if _txt is None:
+        st.info("Este relatório ainda não foi publicado.")
+    else:
+        st.markdown(_txt)
+    st.stop()
 
 # --- atualização automática: só com o pregão aberto
 _ref_pregao = "SPY" if pagina == PAG_MERCADO else ticker
