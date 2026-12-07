@@ -185,3 +185,16 @@ def test_interacao_do_usuario_reinicia_a_contagem():
     assert st.reruns == 1
     agendar(60)                            # o usuário clicou em algo (execução completa): contagem recomeça
     assert st.session_state["_tique_armado"] is True and st.reruns == 1
+
+
+def test_impressao_muda_quando_um_arquivo_muda(tmp_path):
+    import os
+    (tmp_path / "analise").mkdir()
+    app = tmp_path / "app_analise_final.py"
+    app.write_text("x", encoding="utf-8")
+    (tmp_path / "analise" / "a.py").write_text("x", encoding="utf-8")
+    f = carregar("_impressao_dos_arquivos", pathlib=pathlib, __file__=str(app))
+    antes = f()
+    novo = tmp_path / "analise" / "a.py"
+    os.utime(novo, ns=(antes[1] + 10**9, antes[1] + 10**9))
+    assert f() != antes and f()[0] == antes[0]

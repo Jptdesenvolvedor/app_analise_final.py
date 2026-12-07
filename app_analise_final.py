@@ -11,8 +11,10 @@ investimento. Confirme os números nas fontes oficiais (aba "Fontes").
 
 from __future__ import annotations
 
+import pathlib
 import re
 import sys
+import threading
 import traceback
 
 import pandas as pd
@@ -65,8 +67,31 @@ def _agendar_atualizacao(segundos: int) -> None:
     _relogio()
 
 
-_purgar_modulos_antigos(st.session_state)
+def _impressao_dos_arquivos() -> tuple:
+    """(quantidade, data da última alteração) dos .py do app: muda quando um deploy troca o código sem reiniciar."""
+    base = pathlib.Path(__file__).resolve().parent
+    arqs = [base / "app_analise_final.py", *sorted((base / "analise").glob("*.py"))]
+    return len(arqs), max(a.stat().st_mtime_ns for a in arqs)
+
+
+@st.cache_resource
+def _estado_do_processo() -> dict:
+    """Estado único por processo (compartilhado entre as sessões): a trava e a impressão dos arquivos já importados."""
+    return {"trava": threading.RLock(), "impressao": None}
+
+
+# A limpeza de `sys.modules` e as importações acontecem sob uma trava do PROCESSO e só quando o código mudou. Antes a
+# limpeza rodava a cada sessão nova e, com duas sessões ao mesmo tempo, uma apagava módulos no meio da importação da
+# outra (KeyError: 'analise.data' em `_find_and_load`).
+_proc = _estado_do_processo()
+_trava_importacao = _proc["trava"]
+_trava_importacao.acquire()
 try:
+    _imp = _impressao_dos_arquivos()
+    if _proc["impressao"] != _imp:
+        _proc["impressao"] = _imp
+        _proc.pop("_modulos_ok", None)
+    _purgar_modulos_antigos(_proc)
     from analise import base_local, mercado, pregao, premercado, relatorios
     from analise import data as dados
     from analise.backtest import ESTRATEGIAS, executar_backtest, executar_treino_teste
@@ -91,7 +116,10 @@ try:
     from analise.sinal import calcular_decisao, tendencia_mercado
     from analise.sources import FONTES_GERAIS, FONTES_OFICIAIS, eh_ticker_cripto, montar_links_cruzados
 except ImportError as _erro_importacao:
+    _trava_importacao.release()
     _mostrar_erro_de_importacao(_erro_importacao)
+else:
+    _trava_importacao.release()
 
 st.set_page_config(page_title="Análise Técnica de Ativos", page_icon="📊", layout="wide")
 st.title("📊 Análise Técnica Avançada de Ativos")
