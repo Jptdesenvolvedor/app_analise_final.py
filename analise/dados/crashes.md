@@ -1,4 +1,4 @@
-# Grandes crashes dos EUA (S&P 500 desde 1950) | gerado em 05/12/2026
+# Grandes crashes dos EUA (S&P 500 desde 1950) | gerado em 06/12/2026
 
 > Aprendizado: **nao e previsao**. Amostra pequena, cada crash tem causa propria, indice de preco sem dividendos. O contexto de cada crash e curado manualmente (sem noticias coletadas na epoca): conferir fontes antes de citar.
 
