@@ -1,298 +1,292 @@
 {
- "gerado_em": "2026-12-07T11:04:15",
+ "gerado_em": "2026-12-08T22:06:46",
  "empresas": [
   {
    "ticker": "AAPL",
    "nome": "Apple Inc.",
-   "cap": 5026245771264.0,
-   "bolsa": "NMS"
-  },
-  {
-   "ticker": "GOOGL",
-   "nome": "Alphabet Inc.",
-   "cap": 3508584841216.0,
-   "bolsa": "NMS"
-  },
-  {
-   "ticker": "NVDA",
-   "nome": "NVIDIA Corporation",
-   "cap": 3351845011456.0,
+   "cap": 5145118638080.0,
    "bolsa": "NMS"
   },
   {
    "ticker": "MSFT",
    "nome": "Microsoft Corporation",
-   "cap": 3341787594752.0,
+   "cap": 3541403697152.0,
+   "bolsa": "NMS"
+  },
+  {
+   "ticker": "GOOGL",
+   "nome": "Alphabet Inc.",
+   "cap": 3498257416192.0,
+   "bolsa": "NMS"
+  },
+  {
+   "ticker": "NVDA",
+   "nome": "NVIDIA Corporation",
+   "cap": 3135729303552.0,
    "bolsa": "NMS"
   },
   {
    "ticker": "AMZN",
    "nome": "Amazon.com, Inc.",
-   "cap": 2752159940608.0,
+   "cap": 2805252227072.0,
+   "bolsa": "NMS"
+  },
+  {
+   "ticker": "SPCX",
+   "nome": "Space Exploration Technologies ",
+   "cap": 1835141300224.0,
    "bolsa": "NMS"
   },
   {
    "ticker": "TSM",
    "nome": "Taiwan Semiconductor Manufactur",
-   "cap": 1858883813376.0,
+   "cap": 1751160848384.0,
    "bolsa": "NYQ"
   },
   {
-   "ticker": "SPCX",
-   "nome": "Space Exploration Technologies ",
-   "cap": 1792836239360.0,
+   "ticker": "META",
+   "nome": "Meta Platforms, Inc.",
+   "cap": 1688703991808.0,
    "bolsa": "NMS"
   },
   {
    "ticker": "ANT",
    "nome": "Anthropic, PBC",
-   "cap": 1684196950016.0,
-   "bolsa": "NMS"
-  },
-  {
-   "ticker": "TSLA",
-   "nome": "Tesla, Inc.",
-   "cap": 1623200104448.0,
-   "bolsa": "NMS"
-  },
-  {
-   "ticker": "META",
-   "nome": "Meta Platforms, Inc.",
-   "cap": 1599440158720.0,
+   "cap": 1561223888896.0,
    "bolsa": "NMS"
   },
   {
    "ticker": "AVGO",
    "nome": "Broadcom Inc.",
-   "cap": 1514099965952.0,
+   "cap": 1489563549696.0,
+   "bolsa": "NMS"
+  },
+  {
+   "ticker": "TSLA",
+   "nome": "Tesla, Inc.",
+   "cap": 1441570881536.0,
    "bolsa": "NMS"
   },
   {
    "ticker": "LLY",
    "nome": "Eli Lilly and Company",
-   "cap": 1268483227648.0,
+   "cap": 1268509966336.0,
    "bolsa": "NYQ"
   },
   {
    "ticker": "BRK-B",
    "nome": "Berkshire Hathaway Inc. New",
-   "cap": 1236364034048.0,
+   "cap": 1226633641984.0,
    "bolsa": "NYQ"
   },
   {
    "ticker": "WMT",
    "nome": "Walmart Inc.",
-   "cap": 1003745312768.0,
+   "cap": 1000181923840.0,
    "bolsa": "NMS"
   },
   {
    "ticker": "SKHY",
    "nome": "SK hynix Inc.",
-   "cap": 933085380608.0,
+   "cap": 900858904576.0,
    "bolsa": "NMS"
   },
   {
    "ticker": "JPM",
    "nome": "JP Morgan Chase & Co.",
-   "cap": 844085526528.0,
+   "cap": 827302084608.0,
+   "bolsa": "NYQ"
+  },
+  {
+   "ticker": "V",
+   "nome": "Visa Inc.",
+   "cap": 816231546880.0,
    "bolsa": "NYQ"
   },
   {
    "ticker": "MU",
    "nome": "Micron Technology, Inc.",
-   "cap": 825188024320.0,
+   "cap": 754901581824.0,
    "bolsa": "NMS"
-  },
-  {
-   "ticker": "V",
-   "nome": "Visa Inc.",
-   "cap": 804103847936.0,
-   "bolsa": "NYQ"
   },
   {
    "ticker": "AMD",
    "nome": "Advanced Micro Devices, Inc.",
-   "cap": 746666328064.0,
+   "cap": 693406269440.0,
    "bolsa": "NMS"
   },
   {
    "ticker": "XOM",
    "nome": "ExxonMobil Holdings Corporation",
-   "cap": 662057844736.0,
+   "cap": 663852679168.0,
    "bolsa": "NYQ"
   },
   {
    "ticker": "JNJ",
    "nome": "Johnson & Johnson",
-   "cap": 645857280000.0,
+   "cap": 644773969920.0,
    "bolsa": "NYQ"
   },
   {
    "ticker": "MA",
    "nome": "Mastercard Incorporated",
-   "cap": 581997953024.0,
+   "cap": 590160855040.0,
    "bolsa": "NYQ"
   },
   {
    "ticker": "ABBV",
    "nome": "AbbVie Inc.",
-   "cap": 511813255168.0,
+   "cap": 514217246720.0,
    "bolsa": "NYQ"
   },
   {
    "ticker": "ASML",
    "nome": "ASML Holding N.V. - New York Re",
-   "cap": 510042537984.0,
+   "cap": 512439812096.0,
    "bolsa": "NMS"
   },
   {
    "ticker": "COST",
    "nome": "Costco Wholesale Corporation",
-   "cap": 489675653120.0,
+   "cap": 481176420352.0,
    "bolsa": "NMS"
   },
   {
    "ticker": "CSCO",
    "nome": "Cisco Systems, Inc.",
-   "cap": 431540371456.0,
+   "cap": 461305872384.0,
    "bolsa": "NMS"
   },
   {
    "ticker": "PLTR",
    "nome": "Palantir Technologies Inc.",
-   "cap": 428697812992.0,
+   "cap": 444359540736.0,
    "bolsa": "NMS"
-  },
-  {
-   "ticker": "CVX",
-   "nome": "Chevron Corporation",
-   "cap": 414270652416.0,
-   "bolsa": "NYQ"
   },
   {
    "ticker": "KO",
    "nome": "Coca-Cola Company (The)",
-   "cap": 411778088960.0,
+   "cap": 417499643904.0,
+   "bolsa": "NYQ"
+  },
+  {
+   "ticker": "CVX",
+   "nome": "Chevron Corporation",
+   "cap": 414543839232.0,
    "bolsa": "NYQ"
   },
   {
    "ticker": "PG",
    "nome": "Procter & Gamble Company (The)",
-   "cap": 407651680256.0,
+   "cap": 410433028096.0,
    "bolsa": "NYQ"
   },
   {
    "ticker": "PANW",
    "nome": "Palo Alto Networks, Inc.",
-   "cap": 383086788608.0,
+   "cap": 386781282304.0,
    "bolsa": "NMS"
   },
   {
    "ticker": "MRK",
    "nome": "Merck & Company, Inc.",
-   "cap": 356375920640.0,
+   "cap": 354625617920.0,
    "bolsa": "NYQ"
   },
   {
    "ticker": "HD",
    "nome": "Home Depot, Inc. (The)",
-   "cap": 356023697408.0,
+   "cap": 347681652736.0,
    "bolsa": "NYQ"
   },
   {
    "ticker": "GE",
    "nome": "GE Aerospace",
-   "cap": 348053602304.0,
+   "cap": 345873219584.0,
    "bolsa": "NYQ"
   },
   {
    "ticker": "UNH",
    "nome": "UnitedHealth Group Incorporated",
-   "cap": 324503535616.0,
+   "cap": 323983835136.0,
    "bolsa": "NYQ"
   },
   {
    "ticker": "BAC",
    "nome": "Bank of America Corporation",
-   "cap": 322929786880.0,
+   "cap": 321135738880.0,
    "bolsa": "NYQ"
-  },
-  {
-   "ticker": "INTC",
-   "nome": "Intel Corporation",
-   "cap": 310980640768.0,
-   "bolsa": "NMS"
   },
   {
    "ticker": "ORCL",
    "nome": "Oracle Corporation",
-   "cap": 304038871040.0,
-   "bolsa": "NYQ"
-  },
-  {
-   "ticker": "PM",
-   "nome": "Philip Morris International Inc",
-   "cap": 297110929408.0,
+   "cap": 302978859008.0,
    "bolsa": "NYQ"
   },
   {
    "ticker": "NVS",
    "nome": "Novartis AG",
-   "cap": 295399620608.0,
+   "cap": 295097434112.0,
+   "bolsa": "NYQ"
+  },
+  {
+   "ticker": "INTC",
+   "nome": "Intel Corporation",
+   "cap": 294185238528.0,
+   "bolsa": "NMS"
+  },
+  {
+   "ticker": "PM",
+   "nome": "Philip Morris International Inc",
+   "cap": 293978046464.0,
    "bolsa": "NYQ"
   },
   {
    "ticker": "AZN",
    "nome": "AstraZeneca PLC",
-   "cap": 293326389248.0,
+   "cap": 291821977600.0,
+   "bolsa": "NYQ"
+  },
+  {
+   "ticker": "SHEL",
+   "nome": "Shell PLC",
+   "cap": 279748411392.0,
    "bolsa": "NYQ"
   },
   {
    "ticker": "HSBC",
    "nome": "HSBC Holdings, plc.",
-   "cap": 283387854848.0,
+   "cap": 278845718528.0,
    "bolsa": "NYQ"
   },
   {
    "ticker": "RTX",
    "nome": "RTX Corporation",
-   "cap": 278335586304.0,
+   "cap": 274732580864.0,
+   "bolsa": "NYQ"
+  },
+  {
+   "ticker": "IBM",
+   "nome": "International Business Machines",
+   "cap": 270484127744.0,
    "bolsa": "NYQ"
   },
   {
    "ticker": "CRWD",
    "nome": "CrowdStrike Holdings, Inc.",
-   "cap": 275488768000.0,
-   "bolsa": "NMS"
-  },
-  {
-   "ticker": "SHEL",
-   "nome": "Shell PLC",
-   "cap": 275150798848.0,
-   "bolsa": "NYQ"
-  },
-  {
-   "ticker": "CAT",
-   "nome": "Caterpillar, Inc.",
-   "cap": 268351537152.0,
-   "bolsa": "NYQ"
-  },
-  {
-   "ticker": "MS",
-   "nome": "Morgan Stanley",
-   "cap": 265561145344.0,
-   "bolsa": "NYQ"
-  },
-  {
-   "ticker": "AMGN",
-   "nome": "Amgen Inc.",
-   "cap": 262531399680.0,
+   "cap": 265100361728.0,
    "bolsa": "NMS"
   },
   {
    "ticker": "TMO",
    "nome": "Thermo Fisher Scientific Inc",
-   "cap": 261554552832.0,
+   "cap": 264603926528.0,
+   "bolsa": "NYQ"
+  },
+  {
+   "ticker": "MS",
+   "nome": "Morgan Stanley",
+   "cap": 263372881920.0,
    "bolsa": "NYQ"
   },
   {
@@ -302,64 +296,70 @@
    "bolsa": "NYQ"
   },
   {
-   "ticker": "TXN",
-   "nome": "Texas Instruments Incorporated",
-   "cap": 257856847872.0,
+   "ticker": "AMGN",
+   "nome": "Amgen Inc.",
+   "cap": 260243324928.0,
    "bolsa": "NMS"
   },
   {
-   "ticker": "IBM",
-   "nome": "International Business Machines",
-   "cap": 255759138816.0,
+   "ticker": "CAT",
+   "nome": "Caterpillar, Inc.",
+   "cap": 257808564224.0,
    "bolsa": "NYQ"
+  },
+  {
+   "ticker": "TXN",
+   "nome": "Texas Instruments Incorporated",
+   "cap": 252355952640.0,
+   "bolsa": "NMS"
   },
   {
    "ticker": "AMAT",
    "nome": "Applied Materials, Inc.",
-   "cap": 255220940800.0,
+   "cap": 251078361088.0,
    "bolsa": "NMS"
   },
   {
    "ticker": "TM",
    "nome": "Toyota Motor Corporation",
-   "cap": 254930452480.0,
+   "cap": 248158748672.0,
    "bolsa": "NYQ"
   },
   {
    "ticker": "ANET",
    "nome": "Arista Networks, Inc.",
-   "cap": 247690035200.0,
-   "bolsa": "NYQ"
-  },
-  {
-   "ticker": "LRCX",
-   "nome": "Lam Research Corporation",
-   "cap": 245462089728.0,
-   "bolsa": "NMS"
-  },
-  {
-   "ticker": "LIN",
-   "nome": "Linde plc",
-   "cap": 242818580480.0,
-   "bolsa": "NMS"
-  },
-  {
-   "ticker": "WFC",
-   "nome": "Wells Fargo & Company",
-   "cap": 241919115264.0,
+   "cap": 244619968512.0,
    "bolsa": "NYQ"
   },
   {
    "ticker": "NFLX",
    "nome": "Netflix, Inc.",
-   "cap": 238084784128.0,
+   "cap": 244162134016.0,
    "bolsa": "NMS"
   },
   {
-   "ticker": "GS",
-   "nome": "Goldman Sachs Group, Inc. (The)",
-   "cap": 236372148224.0,
+   "ticker": "SAP",
+   "nome": "SAP  SE",
+   "cap": 241309499392.0,
    "bolsa": "NYQ"
+  },
+  {
+   "ticker": "WFC",
+   "nome": "Wells Fargo & Company",
+   "cap": 238346928128.0,
+   "bolsa": "NYQ"
+  },
+  {
+   "ticker": "LIN",
+   "nome": "Linde plc",
+   "cap": 237529956352.0,
+   "bolsa": "NMS"
+  },
+  {
+   "ticker": "LRCX",
+   "nome": "Lam Research Corporation",
+   "cap": 236049580032.0,
+   "bolsa": "NMS"
   }
  ]
 }
